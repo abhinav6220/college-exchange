@@ -1,0 +1,139 @@
+<%- include("partials/header") %>
+
+
+
+<div class="container py-5 d-flex justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow p-4 rounded-4 bg-white">
+      <h2 class="mb-4 text-center text-success fw-bold">Post an Item</h2>
+
+      <form id="itemForm" action="/post" method="POST" enctype="multipart/form-data">
+
+        <!-- Item Name -->
+        <div class="mb-3">
+          <label for="itemName" class="form-label fw-medium">Item Name</label>
+          <input
+            type="text"
+            class="form-control rounded-3 shadow-sm"
+            id="itemName"
+            name="name"
+            placeholder="e.g., Chair, Books"
+            required
+          >
+        </div>
+
+      
+        
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label fw-medium">Description</label>
+          <textarea
+            class="form-control rounded-3 shadow-sm"
+            id="description"
+            name="description"
+            rows="4"
+            placeholder="Provide a brief description"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Upload -->
+        <div class="mb-3">
+          <label for="image" class="form-label fw-medium">Upload Image</label>
+          <input
+            class="form-control rounded-3 shadow-sm"
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            required
+          >
+        </div>
+
+        <!-- Category -->
+        <div class="mb-4">
+          <label for="category" class="form-label fw-medium">Category</label>
+          <select
+            class="form-select rounded-3 shadow-sm"
+            id="category"
+            name="category"
+            required
+          >
+            <option disabled selected>Select a category</option>
+            <option value="market">market</option>
+            <option value="giveaway"> giveaway</option>
+            
+          </select>
+        </div>
+
+        <div class="mb-3" id="priceDiv" >
+          <label for="price" class="form-label fw-medium">Price (₹)</label>
+          <input
+            type="number"
+            class="form-control rounded-3 shadow-sm"
+            id="price"
+            name="price"
+           
+            min="0"
+            required
+          >
+        </div>
+
+
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button
+            type="button"
+            class="btn btn-success rounded-pill fw-bold py-2"
+            data-bs-toggle="modal"
+            data-bs-target="#confirmModal"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ✅ Modal OUTSIDE the form -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Submission</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to post this item?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Yes, Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Hide price input if category is "giveaway"
+  const category = document.getElementById("category");
+  const priceDiv = document.getElementById("priceDiv");
+  category.addEventListener("change", function () {
+    priceDiv.style.display = this.value === "market" ? "block" : "none";
+  });
+
+  // Modal confirm submit
+  const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+  const itemForm = document.getElementById("itemForm");
+  confirmSubmitBtn.addEventListener("click", function () {
+    console.log("Form submitted");
+    // Close the modal
+    itemForm.submit();
+  });
+</script>
+
+<%- include("partials/footer") %>

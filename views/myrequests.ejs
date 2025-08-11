@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+<main class="container mt-4">
+  <h4 class="mb-4"><i class="bi bi-bag-check-fill"></i> Your Reservation Requests (as Buyer)</h4>
+
+  <% if (myRequests.length === 0) { %>
+    <div class="alert alert-info">You haven't requested any items yet.</div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      <% myRequests.forEach(r => { %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><%= r.item.name %></h5>
+              <span class="badge 
+                <%= r.status === 'approved' ? 'bg-success' : 
+                     r.status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                <%= r.status %>
+              </span>
+              <p class="mt-2 text-muted"><i class="bi bi-chat-dots"></i> "<%= r.message %>"</p>
+
+              <% if (r.status === 'approved') { %>
+                <a href="/chat/<%= r.item._id %>/<%= r.item.uploader._id %>" class="btn btn-primary btn-sm mt-2  position-relative">
+                  <i class="bi bi-chat-right-text"></i> Open Chat
+              
+                </a>
+                <form action="/trade/<%= r._id %>/buyer-tradein" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-success ms-2">Trade In</button>
+  </form>
+  <form action="/trade/<%= r._id %>/buyer-tradeout" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-danger ms-1">Trade Out</button>
+  </form>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+<%- include("partials/footer") %>

@@ -1,0 +1,29 @@
+<!-- views/market.ejs -->
+ 
+<%- include("partials/header") %>
+<main>
+<div class="container">
+  <h1 class="mb-4">Market Listings</h1>
+  <!-- 6 columns per row on large screens, adjusts responsively -->
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+    <% items.forEach(item => { %>
+     <% if(item.isTraded === true) return  %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <!-- Fixed height image, full width, cover style -->
+          <img src="<%= item.imageUrl %>" class="card-img-top object-fit-cover" alt="Item Image" style="height: 150px;">
+          <div class="card-body p-2">
+            <h6 class="card-title mb-1"><%= item.name %></h6>
+            <p class="card-text small mb-1"><%= item.description %></p>
+            <p class="card-text fw-bold mb-2">₹ <%= item.price %></p>
+            <a href="/reserve/<%= item._id %>" class="btn btn-primary btn-sm w-100">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+</main>
+
+
+<%- include("partials/footer") %>

@@ -1,0 +1,44 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, #fdfdfd, #f5f7fa);
+}
+
+main {
+  flex: 1;
+}
+.object-fit-cover {
+  object-fit: cover;
+}
+#chat-form .form-control {
+  border: 2px solid #cfe2ff;
+  box-shadow: none;
+}
+
+#chat-form .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+
+.btn.position-relative {
+  position: relative;
+}
+
+.position-absolute.red-dot {
+  position: absolute;
+  top: 0px;     /* distance from top edge */
+  right: 0px;   /* distance from right edge */
+  width: 10px;
+  height: 10px;
+  background-color: red;
+  border-radius: 50%;
+  border: 1.5px solid white; /* optional */
+  z-index: 10;               /* make sure it stays above */
+    transform: translate(50%, -50%);
+}

@@ -1,0 +1,26 @@
+<!-- views/market.ejs -->
+<%- include("partials/header") %>
+<main>
+<div class="container">
+  <h1 class="mb-4">Free Giveaways</h1>
+
+  <!-- Responsive layout: 2 to 6 cards per row -->
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+    <% items.forEach(item => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <!-- Image: fixed height, covers area -->
+          <img src="<%= item.imageUrl %>" class="card-img-top object-fit-cover" alt="Item Image" style="height: 150px;">
+          <div class="card-body p-2">
+            <h6 class="card-title mb-1"><%= item.name %></h6>
+            <p class="card-text small mb-1"><%= item.description %></p>
+            <p class="card-text text-success fw-bold mb-2">🎁 Free Giveaway</p>
+            <a href="/reserve/<%= item._id %>" class="btn btn-primary btn-sm w-100">Reserve Now</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+</main>
+<%- include("partials/footer") %>

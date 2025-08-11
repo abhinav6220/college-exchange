@@ -1,0 +1,74 @@
+<%- include("partials/header") %>
+<main class="container mt-4">
+  <h4><i class="bi bi-box-seam"></i> Your Posted Items (as Seller)</h4>
+
+  <% if (myItems.length === 0) { %>
+    <div class="alert alert-info">You haven't posted any items yet.</div>
+  <% } else { %>
+    <% myItems.forEach(item => { 
+         const requests = incomingRequests.filter(r => r.item._id.toString() === item._id.toString());
+    %>
+      <div class="card shadow-sm my-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <div>
+            <strong><%= item.name %></strong>
+            <% if (item.isReserved) { %>
+              <span class="badge bg-success ms-2">Reserved</span>
+            <% } else { %>
+              <span class="badge bg-secondary ms-2">Available</span>
+            <% } %>
+          </div>
+          <small class="text-muted"><i class="bi bi-inbox"></i> <%= requests.length %> Request<%= requests.length !== 1 ? 's' : '' %></small>
+        </div>
+
+        <div class="card-body">
+          <p class="text-muted"><%= item.description %></p>
+
+          <% if (requests.length === 0 ) { %>
+            <p class="text-muted fst-italic">No one has requested this item yet.</p>
+          <% } else { %>
+            <% requests.forEach(req => { %>
+              <div class="border rounded p-3 mb-3 bg-light">
+                <div class="mb-2">
+                  <strong><%= req.requester.username %></strong> requested: 
+                  <span class="text-muted">"<%= req.message %>"</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span>Status:
+                    <span class="badge 
+                      <%= req.status === 'approved' ? 'bg-success' : 
+                           req.status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                      <%= req.status %>
+                    </span>
+                  </span>
+
+                  <div>
+                    <% if (req.status === 'pending') { %>
+                      <a href="/requests/approve/<%= req._id %>" class="btn btn-sm btn-success me-2">Approve</a>
+                      <a href="/requests/reject/<%= req._id %>" class="btn btn-sm btn-outline-danger">Reject</a>
+                    <% } else if (req.status === 'approved') { %>
+                      <a href="/chat/<%= item._id %>/<%= req.requester._id %>" class="btn btn-sm btn-primary  position-relative">
+                        <i class="bi bi-chat-dots"></i> Open Chat
+                       
+
+                      </a>
+                   
+                      <!-- Trade buttons -->
+  <form action="/trade/<%= req._id %>/seller-tradein" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-success ms-2">Trade In</button>
+  </form>
+  <form action="/trade/<%= req._id %>/seller-tradeout" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-danger ms-1">Trade Out</button>
+  </form>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</main>
+<%- include("partials/footer") %>

@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+
+<div class="container my-5" style="max-width: 768px;">
+  <h4 class="fw-semibold mb-4 text-center">Chat for Item: <%= item.name %></h4>
+
+  <!-- Chat Box -->
+  <div id="chat-box" class="border rounded p-3 mb-4 bg-white shadow-sm" style="height: 360px; overflow-y: auto;">
+    <% messages.forEach(m => { 
+      const isSelf = m.sender === userId;
+    %>
+      <div class="d-flex mb-2 <%= isSelf ? 'justify-content-end' : 'justify-content-start' %>">
+        <div class="px-3 py-2 rounded-3 <%= isSelf ? 'bg-primary text-white' : 'bg-light text-dark' %>" 
+             style="max-width: 75%; word-wrap: break-word;">
+          <div class="small fw-semibold mb-1"><%= isSelf ? 'You' : m.senderName  %></div>
+          <div><%= m.text %></div>
+        </div>
+      </div>
+    <% }) %>
+
+    <div id="msgList"></div>
+  </div>
+
+  <!-- Chat Input -->
+  <form id="chat-form">
+    <div class="input-group">
+      <input type="text" name="content" class="form-control rounded-start-pill" placeholder="Type your message..." required>
+      <button class="btn btn-primary rounded-end-pill px-4" type="submit">Send</button>
+    </div>
+  </form>
+</div>
+
+<!-- Socket.IO -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const itemId = "<%= itemId %>";
+  const chatWith = "<%= otherUserId %>";
+  const currentUserId = "<%= userId %>";
+
+  const socket = io();
+
+  // Create unique chat room for this conversation
+  const roomId = `${itemId}-${[currentUserId, chatWith].sort().join('-')}`;
+  socket.emit('joinRoom', roomId);
+
+  const msgList = document.getElementById('msgList');
+  const chatBox = document.getElementById('chat-box');
+
+  function appendMessage(msg) {
+    const isSelf = msg.sender === currentUserId;
+    const div = document.createElement('div');
+    div.className = 'd-flex mb-2 ' + (isSelf ? 'justify-content-end' : 'justify-content-start');
+
+    const bubble = document.createElement('div');
+    bubble.className = 'px-3 py-2 rounded-3 shadow-sm ' + (isSelf ? 'bg-primary text-white' : 'bg-light text-dark');
+    bubble.style.maxWidth = "75%";
+    bubble.style.wordWrap = "break-word";
+    bubble.innerHTML = `<div class="small fw-semibold mb-1">${isSelf ? 'You' : msg.senderName}</div>${msg.text}`;
+
+    div.appendChild(bubble);
+    msgList.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // Receive messages in real-time
+  socket.on('message', (msg) => {
+    appendMessage(msg);
+  });
+
+  // Send message
+  document.getElementById('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = e.target.elements.content;
+    const content = input.value.trim();
+    if (!content) return;
+
+    const msgData = {
+      item: itemId,
+      sender: currentUserId,
+      receiver: chatWith,
+      text: content,
+      senderName: "You"
+    };
+
+    socket.emit('sendMessage', { roomId, ...msgData });
+    appendMessage(msgData);
+
+    input.value = "";
+  });
+</script>
+
+<%- include('partials/footer') %>

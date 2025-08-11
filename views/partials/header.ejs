@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Exchange</title>
+  <link rel="stylesheet" href="/style.css">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- jQuery & Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    
+ .user-icon {
+  width: 36px;
+  height: 36px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+
+
+
+/* Removes the default Bootstrap caret/arrow */
+.btn[data-bs-toggle="dropdown"]::after {
+  display: none;
+}
+
+.dropdown-menu {
+  background-color: #f8f9fa; /* light grey */
+  border-radius: 8px;
+  padding: 5px 0;
+  border: 1px solid #ddd;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #212529;
+  padding: 8px 16px;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #e9ecef;
+  color: #000;
+}
+
+.dropdown-menu .dropdown-divider {
+  margin: 4px 0;
+  border-top: 1px solid #dee2e6;
+}
+
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand ms-3" href="/">College Exchange</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/market">Market</a></li>
+          <li class="nav-item"><a class="nav-link" href="/giveaways">Giveaways</a></li>
+          <li class="nav-item"><a class="nav-link" href="/post">Post</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center me-3">
+          <% if (!currentUser) { %>
+            <a href="/login" class="btn btn-outline-light me-2">Login</a>
+            <a href="/signup" class="btn btn-warning">Signup</a>
+          <% } else { %>
+           <div class="dropdown">
+  <button class="btn dropdown-toggle d-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-transparent border-0 shadow-none" 
+
+          type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+   <div class="user-icon bg-primary text-white d-flex justify-content-center align-items-center rounded-circle">
+  <%= currentUser.username[0].toUpperCase() %>
+</div>
+
+    
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown">
+    <li><a class="dropdown-item" href="/myposts">MyPost</a></li>
+     <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="/myrequests">MyRequest</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+  </ul>
+</div>
+
+
+
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+ <div class="flash-message-container position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+  <% if (success && success.length > 0) { %>
+    <div class="toast align-items-center text-bg-success border-0 show shadow" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill me-2"></i> <%= success %>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  <% } %>
+
+  <% if (error && error.length > 0) { %>
+    <div class="toast align-items-center text-bg-danger border-0 show shadow" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-x-circle-fill me-2"></i> <%= error %>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  <% } %>
+
+  <% if (message && message.length > 0) { %>
+    <div class="toast align-items-center text-bg-info border-0 show shadow" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-info-circle-fill me-2"></i> <%= message %>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+  <script>
+  // Auto-hide flash toast messages after 3 seconds
+  setTimeout(() => {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach((toastEl) => {
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+      toast.hide();
+    });
+  }, 3000); // 3 seconds
+</script>
+
+</body>
+</html>
